@@ -1,0 +1,191 @@
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+/* ==================================
+   NEXUSFLOW GLOBAL DESIGN SYSTEM
+   ================================== */
+
+:root,
+:root[data-theme="dark"] {
+
+  /* Backgrounds */
+  --bg-0: #070B1A;
+  --bg-1: #0D1430;
+
+  /* Glass surfaces */
+  --surface: rgba(255,255,255,0.06);
+  --surface-solid: #111B3A;
+  --surface-border: rgba(255,255,255,0.12);
+
+  /* Typography */
+  --text: #E8ECFF;
+  --text-muted: #8E99C7;
+
+  /* Brand colours */
+  --primary: #4F7CFF;
+  --accent-violet: #8B5CF6;
+  --accent-cyan: #22D3EE;
+
+  /* Semantic status colours */
+  --ok: #22C55E;
+  --warn: #F59E0B;
+  --crit: #EF4444;
+  --flag: #FF5C7A;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #4F7CFF,
+    #8B5CF6
+  );
+
+  --gradient-background:
+    radial-gradient(
+      circle at 20% 10%,
+      rgba(79,124,255,0.14),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(139,92,246,0.14),
+      transparent 35%
+    );
+
+  /* Shadows */
+  --shadow-card:
+    0 10px 30px rgba(0,0,0,0.35),
+    0 30px 80px rgba(79,124,255,0.12);
+
+  /* Borders */
+  --radius-card: 20px;
+  --radius-input: 12px;
+  --radius-button: 10px;
+
+  /* Typography */
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --topbar-height: 70px;
+  --content-padding: 24px;
+
+  /* Compatibility with existing Overview.css */
+  --bg: var(--bg-0);
+  --layer: var(--bg-1);
+  --panel: var(--surface);
+  --panel2: var(--surface-solid);
+  --line: var(--surface-border);
+  --muted: var(--text-muted);
+  --cyan: var(--accent-cyan);
+  --purple: var(--accent-violet);
+  --green: var(--ok);
+  --amber: var(--warn);
+  --red: var(--crit);
+  --pink: var(--flag);
+}
+
+/* ==================================
+   LIGHT THEME
+   ================================== */
+
+:root[data-theme="light"] {
+
+  --bg-0: #F3F6FF;
+  --bg-1: #E8EEFF;
+
+  --surface: rgba(255,255,255,0.85);
+  --surface-solid: #FFFFFF;
+  --surface-border: rgba(15,23,42,0.08);
+
+  --text: #0F172A;
+  --text-muted: #5B6785;
+
+  --primary: #3B66F0;
+  --accent-violet: #7C4DEB;
+  --accent-cyan: #0EA5C6;
+
+  --ok: #16A34A;
+  --warn: #D97706;
+  --crit: #DC2626;
+  --flag: #E11D48;
+
+  --gradient-primary: linear-gradient(
+    135deg,
+    #3B66F0,
+    #7C4DEB
+  );
+
+  --gradient-background:
+    radial-gradient(
+      circle at 20% 10%,
+      rgba(59,102,240,0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(124,77,235,0.06),
+      transparent 35%
+    );
+
+  --shadow-card:
+    0 10px 30px rgba(15,23,42,0.06),
+    0 25px 60px rgba(59,102,240,0.04);
+}
+
+/* ==================================
+   GLOBAL BASE STYLES
+   ================================== */
+
+html {
+  font-family: var(--font-body);
+  background: var(--bg-0);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

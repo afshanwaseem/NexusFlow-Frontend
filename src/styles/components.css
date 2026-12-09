@@ -1,0 +1,238 @@
+
+/* ==================================
+   COMMON PAGE LAYOUT
+   ================================== */
+
+.nf-page {
+  min-height: 100vh;
+  padding: var(--content-padding);
+  background: var(--bg-0);
+  color: var(--text);
+}
+
+.nf-page-title {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.nf-page-description {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0 0 24px;
+}
+
+/* ==================================
+   SHARED GLASS CARD
+   ================================== */
+
+.nf-card {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.nf-card-body {
+  padding: 20px;
+}
+
+.nf-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.nf-card-title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.nf-card-description {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ==================================
+   COMMON BUTTONS
+   ================================== */
+
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: var(--radius-button);
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.nf-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.nf-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.nf-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nf-btn-primary {
+  background: var(--gradient-primary);
+  color: #FFFFFF;
+  box-shadow: 0 8px 25px rgba(79,124,255,0.25);
+}
+
+.nf-btn-secondary {
+  background: var(--surface);
+  border-color: var(--surface-border);
+  color: var(--text);
+}
+
+.nf-btn-danger {
+  background: rgba(239,68,68,0.12);
+  border-color: var(--crit);
+  color: var(--crit);
+}
+
+/* ==================================
+   COMMON INPUTS AND FORMS
+   ================================== */
+
+.nf-input,
+.nf-select,
+.nf-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--surface-solid);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-input);
+  color: var(--text);
+  outline: none;
+  font-size: 13px;
+}
+
+.nf-input:focus,
+.nf-select:focus,
+.nf-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79,124,255,0.12);
+}
+
+.nf-input::placeholder,
+.nf-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.nf-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ==================================
+   STATUS BADGES
+   ================================== */
+
+.nf-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nf-badge-success {
+  background: rgba(34,197,94,0.12);
+  color: var(--ok);
+}
+
+.nf-badge-warning {
+  background: rgba(245,158,11,0.12);
+  color: var(--warn);
+}
+
+.nf-badge-danger {
+  background: rgba(239,68,68,0.12);
+  color: var(--crit);
+}
+
+.nf-badge-info {
+  background: rgba(79,124,255,0.12);
+  color: var(--primary);
+}
+
+/* ==================================
+   REUSABLE TABLE
+   ================================== */
+
+.nf-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.nf-table th,
+.nf-table td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.nf-table th {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nf-table tbody tr:hover {
+  background: var(--surface);
+}
+
+/* ==================================
+   SCROLLBAR
+   ================================== */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-0);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-border);
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-card,
+  .nf-btn {
+    transition: none;
+  }
+}

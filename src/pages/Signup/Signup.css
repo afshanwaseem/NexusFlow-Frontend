@@ -1,0 +1,2 @@
+/* Sign-up-specific tweaks; shared auth styles live in components/Auth/Auth.css */
+.auth-card:has(.auth-roles) { max-width: 600px; }

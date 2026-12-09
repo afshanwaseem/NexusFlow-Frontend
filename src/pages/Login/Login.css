@@ -1,0 +1,2 @@
+/* Login-specific tweaks; shared auth styles live in components/Auth/Auth.css */
+.auth-row .auth-muted { text-align: right; }

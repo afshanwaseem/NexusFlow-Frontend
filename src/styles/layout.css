@@ -1,0 +1,1534 @@
+
+/* ============================================
+   NEXUSFLOW SHARED APPLICATION LAYOUT
+   Sidebar + Topbar + Page container
+   ============================================ */
+
+.nf-shell-app {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+.nf-shell-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.nf-shell-route-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+
+.nf-shell-sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 240px;
+  height: 100vh;
+  flex: 0 0 240px;
+  display: flex;
+  flex-direction: column;
+  padding: 23px 14px 18px;
+  border-right: 1px solid var(--surface-border);
+  background:
+    radial-gradient(
+      circle at 0% 0%,
+      rgba(79,124,255,0.13),
+      transparent 55%
+    ),
+    var(--bg-1);
+  transition:
+    width 0.25s ease,
+    flex-basis 0.25s ease;
+}
+
+.nf-shell-sidebar.is-collapsed {
+  width: 76px;
+  flex-basis: 76px;
+}
+
+.nf-shell-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nf-shell-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 6px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.nf-shell-logo {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 13px;
+  color: #fff;
+  background: var(--gradient-primary);
+  box-shadow:
+    0 7px 20px rgba(79,124,255,0.25),
+    0 0 28px rgba(139,92,246,0.16);
+}
+
+.nf-shell-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.nf-shell-brand-copy strong {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+
+.nf-shell-brand-copy small {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  color: var(--accent-cyan);
+}
+
+.nf-shell-collapse {
+  align-self: flex-end;
+  margin: 19px 0 20px;
+  padding: 7px;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.nf-shell-collapse:hover {
+  color: var(--accent-cyan);
+  transform: scale(1.05);
+}
+
+.nf-shell-menu-label {
+  margin: 0 12px 13px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.nf-shell-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nf-shell-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 47px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.nf-shell-nav-item:hover:not(.is-locked) {
+  color: var(--text);
+  background: var(--surface);
+  transform: translateX(3px);
+}
+
+.nf-shell-nav-item.is-active:not(.is-locked) {
+  background: linear-gradient(
+    100deg,
+    rgba(79,124,255,0.24),
+    rgba(139,92,246,0.12)
+  );
+  border-color: rgba(79,124,255,0.36);
+  color: var(--primary);
+  box-shadow:
+    inset 3px 0 0 var(--primary),
+    0 0 22px rgba(79,124,255,0.07);
+}
+
+.nf-shell-nav-item.is-active .nf-shell-nav-icon {
+  filter: drop-shadow(
+    0 0 7px rgba(79,124,255,0.5)
+  );
+}
+
+.nf-shell-nav-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.nf-shell-nav-item.is-locked {
+  opacity: 0.43;
+  cursor: not-allowed;
+}
+
+.nf-shell-nav-lock {
+  flex-shrink: 0;
+}
+
+.nf-shell-nav-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--flag);
+  box-shadow: 0 0 10px var(--flag);
+}
+
+.nf-shell-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--surface-border);
+}
+
+.nf-shell-system-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 17px;
+}
+
+.nf-shell-status-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background: var(--ok);
+  border-radius: 50%;
+  box-shadow: 0 0 11px var(--ok);
+}
+
+.nf-shell-system-status strong {
+  display: block;
+  font-size: 11px;
+}
+
+.nf-shell-system-status small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.nf-shell-new-transfer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 13px 12px;
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  box-shadow:
+    0 8px 28px rgba(79,124,255,0.25);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.nf-shell-new-transfer:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 34px rgba(79,124,255,0.35);
+}
+
+.nf-shell-new-transfer:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nf-shell-version {
+  margin: 15px 0 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.nf-shell-sidebar-notice {
+  position: absolute;
+  bottom: 88px;
+  left: 15px;
+  right: 15px;
+  padding: 11px;
+  border-radius: 10px;
+  background: var(--surface-solid);
+  border: 1px solid var(--surface-border);
+  color: var(--text);
+  text-align: center;
+  font-size: 11px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Collapsed desktop sidebar */
+
+.nf-shell-sidebar.is-collapsed .nf-shell-brand-copy,
+.nf-shell-sidebar.is-collapsed .nf-shell-menu-label,
+.nf-shell-sidebar.is-collapsed .nf-shell-nav-name,
+.nf-shell-sidebar.is-collapsed .nf-shell-nav-lock,
+.nf-shell-sidebar.is-collapsed .nf-shell-nav-indicator,
+.nf-shell-sidebar.is-collapsed .nf-shell-system-status,
+.nf-shell-sidebar.is-collapsed .nf-shell-version,
+.nf-shell-sidebar.is-collapsed .nf-shell-new-transfer span {
+  display: none;
+}
+
+.nf-shell-sidebar.is-collapsed .nf-shell-nav-item {
+  justify-content: center;
+  padding: 0;
+}
+
+.nf-shell-sidebar.is-collapsed .nf-shell-brand {
+  padding: 0 1px;
+}
+
+.nf-shell-mobile-close,
+.nf-shell-backdrop {
+  display: none;
+}
+
+/* ============================================
+   SHARED TOPBAR
+   ============================================ */
+
+.nf-shell-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--surface-border);
+  background: var(--bg-0);
+  color: var(--text);
+  backdrop-filter: blur(22px);
+}
+
+.nf-shell-topbar-left,
+.nf-shell-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.nf-shell-topbar-right {
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.nf-shell-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.nf-shell-breadcrumb strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.nf-shell-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 160px;
+  width: 250px;
+  height: 39px;
+  padding: 0 12px;
+  border: 1px solid var(--surface-border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: border-color 0.2s;
+}
+
+.nf-shell-search:focus-within {
+  border-color: var(--primary);
+}
+
+.nf-shell-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.nf-shell-search input::placeholder {
+  color: var(--text-muted);
+}
+
+.nf-shell-search-shortcut {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.nf-shell-top-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 11px;
+  color: var(--text-muted);
+  background: var(--surface);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.nf-shell-top-icon:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.nf-shell-bell-count {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--flag);
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.nf-shell-role-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  height: 39px;
+  min-width: 0;
+  max-width: 224px;
+  border: 1px solid var(--surface-border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--accent-cyan);
+}
+
+.nf-shell-role-wrap select {
+  max-width: 188px;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nf-shell-role-wrap option {
+  background: var(--surface-solid);
+  color: var(--text);
+}
+
+.nf-shell-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.nf-shell-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  box-shadow: 0 0 17px rgba(79,124,255,0.25);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.nf-shell-profile-info strong {
+  display: block;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.nf-shell-profile-info small {
+  display: block;
+  max-width: 135px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+/* ============================================
+   NOTIFICATION POPOVER
+   ============================================ */
+
+.nf-shell-notification-wrap {
+  position: relative;
+}
+
+.nf-shell-notification-panel {
+  position: absolute;
+  top: 49px;
+  right: 0;
+  width: 300px;
+  z-index: 100;
+  padding: 9px;
+  border: 1px solid var(--surface-border);
+  border-radius: 17px;
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-card);
+  animation: nf-shell-popup 0.2s ease-out;
+}
+
+.nf-shell-notification-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.nf-shell-notification-header strong {
+  font-family: var(--font-heading);
+  font-size: 14px;
+}
+
+.nf-shell-notification-header > span {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.nf-shell-notification-panel a {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 5px 0;
+  padding: 12px 9px;
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nf-shell-notification-panel a:hover {
+  background: var(--surface);
+}
+
+.nf-shell-notification-panel a strong {
+  display: block;
+  font-size: 11px;
+}
+
+.nf-shell-notification-panel a small {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.nf-shell-notification-icon {
+  display: grid;
+  place-items: center;
+  padding: 9px;
+  border-radius: 10px;
+}
+
+.nf-shell-notification-icon.cyan {
+  color: var(--accent-cyan);
+  background: rgba(34,211,238,0.1);
+}
+
+.nf-shell-notification-icon.pink {
+  color: var(--flag);
+  background: rgba(255,92,122,0.1);
+}
+
+.nf-shell-notification-foot {
+  padding: 11px;
+  border-top: 1px solid var(--surface-border);
+  color: var(--text-muted);
+  font-size: 9px;
+  text-align: center;
+}
+
+@keyframes nf-shell-popup {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+.nf-shell-menu-button {
+  display: none;
+}
+
+@media (max-width: 1280px) {
+  .nf-shell-profile-info,
+  .nf-shell-search-shortcut {
+    display: none;
+  }
+
+  .nf-shell-search {
+    width: 205px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .nf-shell-sidebar {
+    width: 76px;
+    flex-basis: 76px;
+  }
+
+  .nf-shell-sidebar .nf-shell-brand-copy,
+  .nf-shell-sidebar .nf-shell-menu-label,
+  .nf-shell-sidebar .nf-shell-nav-name,
+  .nf-shell-sidebar .nf-shell-nav-lock,
+  .nf-shell-sidebar .nf-shell-nav-indicator,
+  .nf-shell-sidebar .nf-shell-system-status,
+  .nf-shell-sidebar .nf-shell-version,
+  .nf-shell-sidebar .nf-shell-new-transfer span {
+    display: none;
+  }
+
+  .nf-shell-sidebar .nf-shell-nav-item {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .nf-shell-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 101;
+    width: 252px !important;
+    height: 100dvh;
+    transform: translateX(-110%);
+    transition: transform 0.25s ease;
+  }
+
+  .nf-shell-sidebar.is-mobile-open {
+    transform: translateX(0);
+  }
+
+  .nf-shell-sidebar.is-mobile-open .nf-shell-brand-copy,
+  .nf-shell-sidebar.is-mobile-open .nf-shell-menu-label,
+  .nf-shell-sidebar.is-mobile-open .nf-shell-nav-name,
+  .nf-shell-sidebar.is-mobile-open .nf-shell-system-status,
+  .nf-shell-sidebar.is-mobile-open .nf-shell-version,
+  .nf-shell-sidebar.is-mobile-open .nf-shell-new-transfer span {
+    display: initial;
+  }
+
+  .nf-shell-sidebar.is-mobile-open .nf-shell-nav-item {
+    justify-content: flex-start;
+    padding: 0 12px;
+  }
+
+  .nf-shell-mobile-close {
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+  }
+
+  .nf-shell-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.62);
+    border: 0;
+  }
+
+  .nf-shell-collapse {
+    display: none;
+  }
+
+  .nf-shell-menu-button {
+    display: grid;
+  }
+
+  .nf-shell-topbar {
+    padding: 10px 14px;
+    min-height: 62px;
+  }
+
+  .nf-shell-breadcrumb > span,
+  .nf-shell-breadcrumb > svg,
+  .nf-shell-search,
+  .nf-shell-profile-info,
+  .nf-shell-role-wrap > svg {
+    display: none;
+  }
+
+  .nf-shell-role-wrap {
+    max-width: 132px;
+  }
+
+  .nf-shell-role-wrap select {
+    max-width: 115px;
+  }
+
+  .nf-shell-topbar-left,
+  .nf-shell-topbar-right {
+    gap: 7px;
+  }
+
+  .nf-shell-notification-panel {
+    right: -75px;
+    width: min(290px, calc(100vw - 25px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-shell-sidebar,
+  .nf-shell-nav-item,
+  .nf-shell-top-icon,
+  .nf-shell-new-transfer {
+    transition: none;
+  }
+
+  .nf-shell-notification-panel {
+    animation: none;
+  }
+}
+
+/* ==========================================================
+   NEXUSFLOW UI v2 — SHARED POLISH
+   One header, one footer, one container, one card language
+   for all six screens. Loaded after the page stylesheets'
+   base rules via higher specificity.
+   ========================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  --nf-container: 1600px;
+  --nf-gutter: 32px;
+  --nf-card-bg: linear-gradient(180deg, rgba(255,255,255,0.065), rgba(255,255,255,0.035));
+  --nf-card-border: rgba(148, 170, 255, 0.14);
+  --nf-card-hover: rgba(120, 150, 255, 0.38);
+
+  /* configuration screen used its own palette — map it to the theme */
+  --text-primary: var(--text);
+  --text-secondary: #c2cada;
+  --border-color: var(--surface-border);
+  --panel-bg: var(--surface);
+  --input-bg: rgba(7, 11, 26, 0.6);
+}
+
+:root[data-theme="light"] {
+  --nf-card-bg: linear-gradient(180deg, #ffffff, rgba(255,255,255,0.88));
+  --nf-card-border: rgba(15, 23, 42, 0.08);
+  --nf-card-hover: rgba(59, 102, 240, 0.35);
+  --text-secondary: #334155;
+  --input-bg: #ffffff;
+}
+
+body {
+  background: var(--gradient-background), var(--bg-0);
+  background-attachment: fixed;
+}
+
+/* ---------- shell ---------- */
+
+.nf-shell-app { background: transparent; }
+
+.nf-shell-sidebar {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(79,124,255,0.18), transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(139,92,246,0.10), transparent 45%),
+    color-mix(in srgb, var(--bg-1) 92%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.nf-shell-logo {
+  background: var(--gradient-primary) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 26px rgba(79,124,255,0.35);
+}
+
+.nf-shell-nav-item { font-size: 13px; }
+
+.nf-shell-topbar {
+  background: color-mix(in srgb, var(--bg-0) 72%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+.nf-shell-route-content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- one page container for every screen ---------- */
+
+.nf-shell-route-content > .nexus-overview .nf-content,
+.nf-shell-route-content > .wd-page,
+.nf-shell-route-content > .tr-page,
+.nf-shell-route-content > .aa-page,
+.nf-shell-route-content > .rh-page,
+.nf-shell-route-content > .config-page {
+  width: 100%;
+  max-width: var(--nf-container);
+  margin: 0 auto;
+  padding: 28px var(--nf-gutter) 28px;
+  min-height: 0;
+  background: transparent;
+}
+
+.nf-shell-route-content > .nexus-overview { background: transparent; min-height: 0; }
+.nf-shell-route-content > .aa-page::before { display: none; }
+
+/* ---------- page header ---------- */
+
+.nf-page-header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding: 26px 28px;
+  border-radius: 22px;
+  border: 1px solid var(--nf-card-border);
+  background:
+    radial-gradient(circle at 92% -40%, rgba(34,211,238,0.16), transparent 45%),
+    radial-gradient(circle at 0% 120%, rgba(139,92,246,0.16), transparent 50%),
+    var(--nf-card-bg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.nf-page-header::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent-violet), var(--accent-cyan), transparent);
+  opacity: 0.8;
+}
+
+.nf-page-header-copy { min-width: 0; max-width: 760px; flex: 1 1 460px; }
+
+.nf-page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-cyan);
+  font: 700 10.5px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nf-page-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.nf-page-header h1 {
+  margin: 12px 0 8px;
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.nf-page-header h1 span {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nf-page-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.nf-page-header-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex: 0 1 auto;
+  margin-left: auto;
+}
+
+.nf-page-badges,
+.nf-page-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.nf-page-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font: 600 11px var(--font-body);
+  white-space: nowrap;
+}
+
+.nf-page-badge.cyan {
+  color: var(--accent-cyan);
+  border-color: color-mix(in srgb, var(--accent-cyan) 35%, transparent);
+  background: color-mix(in srgb, var(--accent-cyan) 8%, transparent);
+}
+
+/* the period picker on Reports sits inside the header actions */
+.nf-page-actions .rh-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.nf-page-actions select {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-solid);
+  color: var(--text);
+}
+
+/* ---------- buttons ---------- */
+
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 11px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--text);
+  font: 700 12.5px var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.nf-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary);
+}
+
+.nf-btn-primary {
+  border-color: transparent;
+  background: var(--gradient-primary);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(79,124,255,0.32);
+}
+
+.nf-btn-primary:hover {
+  box-shadow: 0 14px 30px rgba(79,124,255,0.42);
+  border-color: transparent;
+}
+
+/* ---------- one card language ---------- */
+
+.nexus-overview .nf-card,
+.wd-glass,
+.tr-panel,
+.aa-panel,
+.rh-card,
+.config-card {
+  border: 1px solid var(--nf-card-border) !important;
+  border-radius: 18px !important;
+  background: var(--nf-card-bg) !important;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.nexus-overview .nf-stat:hover,
+.aa-kpi:hover,
+.tr-kpi:hover,
+.rh-kpi:hover,
+.wd-kpi:hover,
+.nexus-overview .nf-wh-card:hover {
+  border-color: var(--nf-card-hover) !important;
+  transform: translateY(-3px);
+}
+
+/* readability: several screens used 9–10px text */
+.aa-page { font-size: 13px; }
+.aa-panel-head p,
+.aa-alert-item p,
+.aa-evidence-hero > p,
+.aa-notice,
+.aa-fineprint,
+.aa-chart-legend,
+.aa-kpi small { font-size: 12px !important; }
+.aa-evidence-cell > span,
+.aa-filters label > span,
+.aa-badge,
+.aa-tag,
+.aa-alert-bottom { font-size: 10px !important; }
+.aa-evidence-cell > strong { font-size: 13px !important; }
+.aa-evidence-cell > small { font-size: 11px !important; }
+.aa-panel-head h2 { font-size: 18px !important; }
+
+/* ---------- global footer ---------- */
+
+.nf-app-footer {
+  width: 100%;
+  max-width: var(--nf-container);
+  margin: 12px auto 0;
+  padding: 22px var(--nf-gutter) 28px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 24px;
+  align-items: center;
+  border-top: 1px solid var(--surface-border);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.nf-app-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.nf-app-footer-logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--gradient-primary);
+  color: #fff;
+  font: 800 14px var(--font-heading);
+}
+
+.nf-app-footer-brand strong {
+  display: block;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 14px;
+}
+
+.nf-app-footer-brand small { font-size: 11.5px; }
+
+.nf-app-footer-stats {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nf-app-footer-stats span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+}
+
+.nf-app-footer-stats b { color: var(--text); }
+
+.nf-app-footer p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 11.5px;
+  opacity: .85;
+}
+
+/* old per-page headers/footers are no longer rendered, hide any leftovers */
+.wd-footer, .tr-footer, .aa-footer, .rh-footer, .nexus-overview .nf-footer { display: none !important; }
+
+@media (max-width: 900px) {
+  :root { --nf-gutter: 16px; }
+  .nf-page-header { padding: 20px; align-items: flex-start; }
+  .nf-page-header-side { align-items: flex-start; }
+  .nf-page-badges, .nf-page-actions { justify-content: flex-start; }
+  .nf-app-footer { grid-template-columns: 1fr; }
+  .nf-app-footer-stats { justify-content: flex-start; }
+}
+
+/* ==========================================================
+   NEXUSFLOW UI v3 — LAYOUT GRID, TYPE SCALE, FIELDS, USER MENU
+   ========================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  --nf-gap: 20px;
+  --nf-radius: 18px;
+  --nf-pad: 22px;
+  --nf-field-bg: rgba(8, 13, 32, 0.66);
+  --nf-field-border: rgba(148, 170, 255, 0.18);
+}
+:root[data-theme="light"] {
+  --nf-field-bg: #ffffff;
+  --nf-field-border: rgba(15, 23, 42, 0.14);
+}
+
+/* ---------- balanced rows: every card in a row has the same height ---------- */
+.nf-row {
+  display: grid;
+  gap: var(--nf-gap);
+  margin-bottom: var(--nf-gap);
+  align-items: stretch;
+  min-width: 0;
+}
+.nf-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nf-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nf-row-2-1 { grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); }
+
+.nf-row > *,
+.nf-stack > * {
+  margin: 0 !important;
+  min-width: 0;
+}
+.nf-row > * { height: auto; align-self: stretch; }
+
+.nf-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nf-gap);
+  min-width: 0;
+}
+.nf-stack > * { flex: 1 1 auto; }
+
+/* Lists that should scroll inside a stretched card instead of growing it */
+.nf-row .aa-alert-list,
+.nf-row .tr-log-list,
+.nf-row .aa-history-list,
+.nf-row .aa-repeated-list {
+  max-height: none;
+  min-height: 160px;
+  flex: 1 1 0;
+  overflow-y: auto;
+  contain: size;
+}
+.nf-row > .aa-panel:has(.aa-alert-list),
+.nf-row > .tr-panel:has(.tr-log-list),
+.nf-row > .aa-panel:has(.aa-history-list),
+.nf-row > .aa-panel:has(.aa-repeated-list) {
+  display: flex;
+  flex-direction: column;
+}
+.nf-row .aa-alert-list { min-height: 420px; }
+
+@media (max-width: 1280px) {
+  .nf-row-2-1,
+  .nf-row-3 { grid-template-columns: minmax(0, 1fr); }
+  .nf-row .aa-alert-list,
+  .nf-row .tr-log-list,
+  .nf-row .aa-history-list,
+  .nf-row .aa-repeated-list { contain: none; max-height: 480px; flex: none; }
+}
+@media (max-width: 900px) {
+  .nf-row-2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* the overview map row: map fills the full row height */
+.nexus-overview .nf-overview-row { grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); }
+.nexus-overview .nf-overview-row .nm-panel { height: 100%; }
+
+/* ---------- one card padding ---------- */
+.nexus-overview .nf-card,
+.wd-glass,
+.tr-panel,
+.aa-panel,
+.config-card {
+  padding: var(--nf-pad) !important;
+  border-radius: var(--nf-radius) !important;
+}
+.nf-kpi { padding: 20px 22px !important; }
+.nexus-overview .nf-rail-card { padding: 20px !important; }
+
+/* ---------- one type scale ---------- */
+.wd-eyebrow,
+.tr-overline,
+.rh-eyebrow,
+.aa-eyebrow,
+.nf-eyebrow,
+.nm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent-cyan) !important;
+  font: 700 10.5px/1.3 var(--font-mono) !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase;
+}
+
+.wd-panel-head h2,
+.aa-panel-head h2,
+.tr-panel-heading h2,
+.rh-card-head h3,
+.config-card-heading h3,
+.nexus-overview .nf-rail-head h2,
+.nm-head h2,
+.nexus-overview .nf-section-head h2,
+.tr-panel > h2,
+.aa-panel > h2 {
+  margin: 6px 0 4px !important;
+  color: var(--text) !important;
+  font: 700 18px/1.3 var(--font-heading) !important;
+  letter-spacing: -.01em !important;
+}
+
+.config-section-heading h2 {
+  margin: 0 0 4px !important;
+  font: 700 22px/1.25 var(--font-heading) !important;
+  letter-spacing: -.015em !important;
+}
+
+.wd-panel-head p,
+.aa-panel-head p,
+.tr-panel-heading p,
+.rh-card-head p,
+.config-card-heading p,
+.config-section-heading p,
+.nm-head p {
+  margin: 0 !important;
+  color: var(--text-muted) !important;
+  font: 500 13px/1.5 var(--font-body) !important;
+}
+
+.wd-panel-head,
+.aa-panel-head,
+.tr-panel-heading,
+.rh-card-head,
+.config-card-heading { margin-bottom: 16px !important; }
+
+/* status pills on card heads share one look */
+.rh-pill,
+.aa-badge,
+.config-count-label,
+.config-demo-label,
+.nexus-overview .nf-rail-tag {
+  font: 700 10.5px/1 var(--font-body) !important;
+  letter-spacing: .06em;
+  padding: 7px 10px !important;
+  border-radius: 999px !important;
+}
+
+/* body copy */
+.wd-page, .tr-page, .aa-page, .rh-page, .config-page, .nexus-overview { font-size: 13.5px; }
+
+/* ---------- buttons ---------- */
+.nf-btn-sm { min-height: 34px; padding: 0 12px; font-size: 12px; }
+.nf-btn.is-on {
+  border-color: color-mix(in srgb, var(--accent-cyan) 55%, transparent);
+  color: var(--accent-cyan);
+  background: color-mix(in srgb, var(--accent-cyan) 10%, transparent);
+}
+
+/* ---------- forecast scope bar ---------- */
+.wd-page .wd-chart-scope {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 var(--nf-gap);
+  padding: 12px 14px 12px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--nf-card-border);
+  background: var(--nf-card-bg);
+  color: var(--text-muted);
+  font: 600 12.5px var(--font-body);
+}
+
+/* ---------- governance checklist ---------- */
+.nf-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.nf-checklist li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.nf-checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* ---------- filter bars: one height for every control ---------- */
+.tr-filters,
+.aa-filters,
+.rh-filters,
+.wd-selector {
+  align-items: flex-end !important;
+}
+.tr-filters input,
+.aa-filters input,
+.rh-filters input,
+.rh-field,
+.config-input,
+.config-page input[type="text"],
+.config-page input[type="email"],
+.config-page input[type="number"],
+.config-page input[type="search"],
+.wd-page input[type="number"] {
+  height: 42px;
+  border-radius: 12px !important;
+  border: 1px solid var(--nf-field-border) !important;
+  background: var(--nf-field-bg) !important;
+  color: var(--text) !important;
+  font: 500 13px var(--font-body) !important;
+}
+.tr-new-proposal { height: 42px; }
+
+/* ---------- configuration summary cards match KPI cards ---------- */
+.config-stat-card {
+  min-height: 148px;
+  padding: 20px 22px !important;
+  border-radius: var(--nf-radius) !important;
+  border: 1px solid var(--nf-card-border) !important;
+  background: var(--nf-card-bg) !important;
+  box-shadow: var(--shadow-card);
+}
+.config-stat-value { font: 700 30px/1.1 var(--font-heading) !important; }
+
+/* ---------- topbar user menu ---------- */
+.nf-shell-user-wrap { position: relative; }
+button.nf-shell-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 14px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .18s;
+}
+button.nf-shell-profile:hover,
+button.nf-shell-profile.is-open { border-color: var(--primary); }
+.nf-shell-profile-info { text-align: left; }
+.nf-shell-profile-info strong { font-size: 12.5px !important; }
+.nf-shell-profile-info small { font-size: 11px !important; }
+.nf-shell-profile-chevron { color: var(--text-muted); }
+.nf-shell-avatar {
+  color: #fff;
+  font: 700 12.5px var(--font-body);
+  border-radius: 11px !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+.nf-shell-avatar.tone-blue { background: linear-gradient(135deg, #4F7CFF, #6d5cff); }
+.nf-shell-avatar.tone-pink { background: linear-gradient(135deg, #FF5C7A, #c2417a); }
+.nf-shell-avatar.tone-violet { background: linear-gradient(135deg, #8B5CF6, #5b3fd6); }
+.nf-shell-avatar.tone-cyan { background: linear-gradient(135deg, #0EA5C4, #2563eb); }
+.nf-shell-avatar.lg { width: 44px !important; height: 44px !important; font-size: 14px; }
+
+.nf-shell-user-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 60;
+  width: 300px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--nf-card-border);
+  background: var(--surface-solid);
+  box-shadow: 0 24px 60px rgba(2, 6, 23, .4);
+  animation: nf-select-in .14s ease-out;
+}
+.nf-shell-user-head { display: flex; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--surface-border); }
+.nf-shell-user-head strong { display: block; font-size: 14px; }
+.nf-shell-user-head small { color: var(--text-muted); font-size: 12px; }
+.nf-shell-user-role {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--accent-cyan);
+}
+.nf-shell-user-role strong { display: block; color: var(--text); font-size: 12.5px; }
+.nf-shell-user-role small { display: block; margin-top: 3px; color: var(--text-muted); font-size: 11.5px; line-height: 1.45; }
+.nf-shell-user-meta { margin: -4px 0 12px; color: var(--text-muted); font-size: 12px; }
+.nf-shell-user-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid color-mix(in srgb, var(--crit) 40%, transparent);
+  background: color-mix(in srgb, var(--crit) 10%, transparent);
+  color: var(--crit);
+  font: 700 13px var(--font-body);
+  cursor: pointer;
+}
+.nf-shell-user-logout:hover { background: color-mix(in srgb, var(--crit) 18%, transparent); }
+.nf-shell-notification-empty { padding: 14px 4px; color: var(--text-muted); font-size: 12.5px; }
+
+/* ---------- reports period picker ---------- */
+.nf-page-actions .rh-period .nf-select { width: 160px; min-width: 160px; }
+
+@media (max-width: 760px) {
+  .nf-shell-profile-info, .nf-shell-profile-chevron { display: none; }
+  button.nf-shell-profile { padding: 3px; }
+}
+
+/* reports cards keep their own head/body padding */
+.rh-card { padding: 0 !important; border-radius: var(--nf-radius) !important; }
+.rh-page .rh-table-tools {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 200px 220px auto;
+  gap: 10px;
+  align-items: center;
+}
+.rh-page .rh-table-tools .nf-select { width: 100%; }
+@media (max-width: 900px) {
+  .rh-page .rh-table-tools { grid-template-columns: 1fr 1fr; }
+  .rh-page .rh-table-tools .rh-search { grid-column: 1 / -1; }
+}
+
+/* ===== v3.1: notification badge + user menu icon ===== */
+.nf-shell-bell-count {
+  top: -6px !important;
+  right: -6px !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  padding: 0 5px;
+  border-radius: 999px !important;
+  border: 2px solid var(--bg-0);
+  background: linear-gradient(135deg, #FF5C7A, #e11d48) !important;
+  color: #fff;
+  font: 700 10.5px/16px var(--font-body) !important;
+  letter-spacing: 0;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(225, 29, 72, .35);
+}
+.nf-shell-top-icon { position: relative; }
+
+.nf-shell-user-role { align-items: center !important; }
+.nf-shell-user-role-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  color: var(--accent-cyan);
+  background: color-mix(in srgb, var(--accent-cyan) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 25%, transparent);
+}
+
+/* topbar: every control is exactly 40px tall and centred on one line */
+.nf-shell-topbar-right { align-items: center !important; gap: 10px !important; }
+.nf-shell-top-icon { width: 40px !important; height: 40px !important; border-radius: 12px !important; }
+.nf-shell-search { height: 40px !important; }
+button.nf-shell-profile { height: 40px; padding: 0 10px 0 4px; border-radius: 12px; }
+button.nf-shell-profile .nf-shell-avatar { width: 32px !important; height: 32px !important; border-radius: 9px !important; font-size: 11.5px; }
+.nf-shell-profile-info strong { line-height: 1.2; }
+.nf-shell-profile-info small { margin-top: 1px !important; line-height: 1.2; }
+.nf-shell-notification-wrap, .nf-shell-user-wrap { display: flex; align-items: center; }
+
+/* stacked cards may grow to fill a row but never shrink below their content */
+.nf-stack > * { flex-shrink: 0 !important; }
+.wd-info-note { margin-top: 16px !important; font-size: 11.5px !important; line-height: 1.55 !important; }
+.wd-chart-meta small { font-size: 10px !important; }
